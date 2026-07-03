@@ -1,10 +1,10 @@
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\App.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\Launcher.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\AnthropicClient.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\GeminiClient.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\LlmClient.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\OpenAiClient.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\mcp\CampusMcpClient.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\rag\RagService.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\rag\RagService_old.java
-D:\Documents\ITS 66704 AP\202604\04. Coursework\Assignment\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\ui\MainView.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\AnthropicClient.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\GeminiClient.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\LlmClient.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\llm\OpenAiClient.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\mcp\CampusMcpClient.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\rag\RagService.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\rag\RagService_old.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\ui\Launcher.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\ui\LoginView.java
+D:\Downloads\campus-mcp-assignment-steve\campus-mcp-assignment\reference-javafx-client\src\main\java\com\campus\client\ui\MainView.java

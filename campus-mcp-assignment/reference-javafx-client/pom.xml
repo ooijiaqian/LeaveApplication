@@ -66,7 +66,7 @@
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.campus.client.Launcher</mainClass>
+                    <mainClass>com.campus.client.ui.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>
