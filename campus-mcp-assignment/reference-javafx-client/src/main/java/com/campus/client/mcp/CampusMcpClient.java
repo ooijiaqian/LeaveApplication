@@ -26,10 +26,6 @@ import java.util.stream.Collectors;
 /**
  * Wraps the MCP {@link McpSyncClient} for the Campus server. It connects over the HTTP/SSE
  * transport and exposes simple methods for discovery (tools, resources, prompts) and invocation.
- *
- * <p>This is the class students study most closely: it shows the full MCP client lifecycle &mdash;
- * build a transport, build a client, {@code initialize()} (the JSON-RPC handshake), then list and
- * call capabilities.</p>
  */
 public final class CampusMcpClient implements AutoCloseable {
 
@@ -38,14 +34,22 @@ public final class CampusMcpClient implements AutoCloseable {
     private final String baseUrl;
     private McpSyncClient client;
 
+    public CampusMcpClient() {
+        this.baseUrl = "http://localhost:8080";
+    }
+
     public CampusMcpClient(String baseUrl) {
         this.baseUrl = baseUrl;
     }
 
     /** Opens the SSE stream and performs the MCP initialize handshake. */
-    public McpSchema.InitializeResult connect() {
-        // The SSE transport only needs the base URL; it discovers the message endpoint from the
-        // server's first "endpoint" SSE event. Current SDK versions require the builder.
+    public synchronized McpSchema.InitializeResult connect() {
+        if (client != null) {
+            log.info("Already connected to MCP Server.");
+            return null;
+        }
+
+        log.info("Connecting to MCP Server at '{}'...", baseUrl);
         HttpClientSseClientTransport transport = HttpClientSseClientTransport.builder(baseUrl)
                 .jsonMapper(new JacksonMcpJsonMapper(JsonMapper.builder().build()))
                 .sseEndpoint("/sse")
@@ -61,20 +65,36 @@ public final class CampusMcpClient implements AutoCloseable {
         return init;
     }
 
+
+    private synchronized void ensureConnected() {
+        if (this.client == null) {
+            try {
+                connect();
+            } catch (Exception e) {
+                log.error("Failed to automatically connect to MCP Server: {}", e.getMessage());
+                throw new RuntimeException("MCP Connection error: " + e.getMessage(), e);
+            }
+        }
+    }
+
     public List<McpSchema.Tool> listTools() {
+        ensureConnected();
         return client.listTools().tools();
     }
 
     public List<McpSchema.Resource> listResources() {
+        ensureConnected();
         return client.listResources().resources();
     }
 
     public List<McpSchema.Prompt> listPrompts() {
+        ensureConnected();
         return client.listPrompts().prompts();
     }
 
     /** Calls a tool and flattens its text content into one string. */
     public String callTool(String name, Map<String, Object> arguments) {
+        ensureConnected(); // 自动检查并重连
         log.info("callTool {} {}", name, arguments);
         CallToolResult result = client.callTool(new CallToolRequest(name, arguments));
         String text = result.content().stream()
@@ -86,6 +106,7 @@ public final class CampusMcpClient implements AutoCloseable {
 
     /** Reads a resource and returns its concatenated text contents. */
     public String readResource(String uri) {
+        ensureConnected();
         ReadResourceResult result = client.readResource(new ReadResourceRequest(uri));
         return result.contents().stream()
                 .filter(c -> c instanceof TextResourceContents)
@@ -95,6 +116,7 @@ public final class CampusMcpClient implements AutoCloseable {
 
     /** Fetches a server-defined prompt template, returning its rendered text. */
     public String getPrompt(String name, Map<String, Object> arguments) {
+        ensureConnected();
         GetPromptResult result = client.getPrompt(new GetPromptRequest(name, arguments));
         return result.messages().stream()
                 .map(m -> m.content() instanceof TextContent tc ? tc.text() : "")
