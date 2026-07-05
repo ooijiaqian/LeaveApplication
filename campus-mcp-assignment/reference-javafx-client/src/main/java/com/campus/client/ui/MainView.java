@@ -136,7 +136,7 @@ public class MainView {
 
     private void createContentArea() {
         contentArea = new StackPane();
-        contentArea.setPadding(new Insets(30));
+        contentArea.setPadding(new Insets(0)); // 清除内边距，让你的界面完美填满
         contentArea.setStyle("-fx-background-color: " + CONTENT_BG + ";");
 
         // Default view: Dashboard placeholder
@@ -146,8 +146,19 @@ public class MainView {
     private void showView(String viewName) {
         contentArea.getChildren().clear();
 
-        // This is where your team members will add their views
-        // For now, show a placeholder
+        // 1. 当点击 History 按钮时，加载你刚刚画好的 HistoryView
+        if (viewName.equals("History")) {
+            contentArea.getChildren().add(new com.campus.client.ui.HistoryView());
+            return;
+        }
+
+        // 2. 当点击 AI Assistant 按钮时，加载你的 AIAssistantView
+        if (viewName.equals("AI Assistant")) {
+            contentArea.getChildren().add(new com.campus.client.ui.AIAssistantView());
+            return;
+        }
+
+        // 以下是针对其他未开发完毕页面的默认占位提示
         VBox placeholder = new VBox(15);
         placeholder.setAlignment(Pos.CENTER);
 
