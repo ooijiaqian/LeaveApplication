@@ -15,6 +15,7 @@ public class MainView {
     private BorderPane mainLayout;
     private VBox sidebar;
     private StackPane contentArea;
+    private static MainView instance;
     private Label statusLabel;
 
     // Color constants for consistency
@@ -26,6 +27,7 @@ public class MainView {
 
     public MainView(Stage primaryStage) {
         this.primaryStage = primaryStage;
+        instance = this;
         createLayout();
     }
 
@@ -146,13 +148,24 @@ public class MainView {
     private void showView(String viewName) {
         contentArea.getChildren().clear();
 
-        // 1. 当点击 History 按钮时，加载你刚刚画好的 HistoryView
+        // 1. When Dashboard is clicked, load your new DashboardView
+        if (viewName.equals("Dashboard")) {
+            contentArea.getChildren().add(new com.campus.client.ui.StudentDashboardView());
+            return;
+        }
+
+        if (viewName.equals("Apply Leave")) {
+            contentArea.getChildren().add(new com.campus.client.ui.ApplyLeaveView());
+            return;
+        }
+
+        // 2. 当点击 History 按钮时，加载你刚刚画好的 HistoryView
         if (viewName.equals("History")) {
             contentArea.getChildren().add(new com.campus.client.ui.HistoryView());
             return;
         }
 
-        // 2. 当点击 AI Assistant 按钮时，加载你的 AIAssistantView
+        // 23 当点击 AI Assistant 按钮时，加载你的 AIAssistantView
         if (viewName.equals("AI Assistant")) {
             contentArea.getChildren().add(new com.campus.client.ui.AIAssistantView());
             return;
@@ -175,6 +188,12 @@ public class MainView {
     private void logout() {
         LoginView loginView = new LoginView(primaryStage);
         primaryStage.setScene(loginView.getScene());
+    }
+
+    public static void switchToView(String viewName) {
+        if (instance != null) {
+            instance.showView(viewName);
+        }
     }
 
     public Scene getScene() {
