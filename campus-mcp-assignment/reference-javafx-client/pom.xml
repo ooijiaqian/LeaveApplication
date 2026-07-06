@@ -22,6 +22,12 @@
             <version>${javafx.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
         <!-- MCP SDK: client + HTTP/SSE client transport -->
         <dependency>
             <groupId>io.modelcontextprotocol.sdk</groupId>
