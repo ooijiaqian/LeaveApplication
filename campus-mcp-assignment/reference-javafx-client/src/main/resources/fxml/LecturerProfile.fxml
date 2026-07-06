@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.campus.client.controller.LecturerProfileController"
+            prefWidth="980" prefHeight="650"
+            stylesheets="@../css/style.css"
+            styleClass="page-root">
+
+    <children>
+
+        <AnchorPane prefWidth="980" prefHeight="650" styleClass="content-area">
+
+            <HBox layoutX="280" layoutY="40" prefWidth="340" prefHeight="42" styleClass="search-box">
+                <padding>
+                    <Insets top="0" right="15" bottom="0" left="20"/>
+                </padding>
+
+                <TextField fx:id="searchField"
+                           promptText="Search"
+                           prefWidth="285"
+                           styleClass="search-field"/>
+
+                <Label text="⌕" styleClass="search-icon"/>
+            </HBox>
+
+            <StackPane layoutX="405" layoutY="125" prefWidth="90" prefHeight="90">
+                <Circle radius="45" fill="#F4F4F4"/>
+                <ImageView fx:id="lecturerImage"
+                           fitWidth="90"
+                           fitHeight="90"
+                           preserveRatio="true"/>
+            </StackPane>
+
+            <Label fx:id="lecturerNameTopLabel"
+                   text="Prof Dr.Nick Wong"
+                   layoutX="360"
+                   layoutY="225"
+                   prefWidth="180"
+                   alignment="CENTER"
+                   styleClass="profile-name"/>
+
+            <VBox layoutX="175" layoutY="275" prefWidth="630" prefHeight="280" styleClass="profile-card">
+                <padding>
+                    <Insets top="25" right="35" bottom="25" left="35"/>
+                </padding>
+
+                <Label text="Personal Details" styleClass="card-title"/>
+
+                <GridPane hgap="110" vgap="22">
+                    <padding>
+                        <Insets top="25"/>
+                    </padding>
+
+                    <Label text="Full name:" styleClass="detail-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="fullNameLabel" text="Prof Dr.Nick Wong" styleClass="detail-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Lecturer ID:" styleClass="detail-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lecturerIdLabel" text="8792" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Nationality:" styleClass="detail-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="nationalityLabel" text="Malaysian" styleClass="detail-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Department:" styleClass="detail-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="departmentLabel" text="School of Computer Science" styleClass="detail-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Phone Number:" styleClass="detail-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label fx:id="phoneLabel" text="+60123456789" styleClass="detail-value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Email:" styleClass="detail-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <Label fx:id="emailLabel" text="nickwong@example.com" styleClass="detail-value" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+        </AnchorPane>
+
+    </children>
+</AnchorPane>

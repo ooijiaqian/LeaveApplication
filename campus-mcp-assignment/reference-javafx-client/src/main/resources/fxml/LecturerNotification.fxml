@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.campus.client.controller.LecturerNotificationController"
+            prefWidth="980"
+            prefHeight="650"
+            stylesheets="@../css/style.css"
+            styleClass="page-root">
+
+    <children>
+
+        <AnchorPane prefWidth="980"
+                    prefHeight="650"
+                    styleClass="content-area">
+
+            <!-- Search Bar -->
+            <HBox layoutX="280"
+                  layoutY="40"
+                  prefWidth="340"
+                  prefHeight="42"
+                  styleClass="search-box">
+
+                <padding>
+                    <Insets top="0" right="15" bottom="0" left="20"/>
+                </padding>
+
+                <TextField fx:id="searchField"
+                           promptText="Search"
+                           prefWidth="285"
+                           styleClass="search-field"/>
+
+                <Label text="⌕"
+                       styleClass="search-icon"/>
+
+            </HBox>
+
+            <!-- Title -->
+            <Label text="Notifications"
+                   layoutX="120"
+                   layoutY="115"
+                   styleClass="notification-title"/>
+
+            <!-- Notification List -->
+            <VBox layoutX="120"
+                  layoutY="160"
+                  prefWidth="760"
+                  prefHeight="420"
+                  spacing="16">
+
+                <VBox fx:id="notificationList"
+                      spacing="14"/>
+
+            </VBox>
+
+        </AnchorPane>
+
+    </children>
+
+</AnchorPane>

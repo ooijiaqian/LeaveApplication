@@ -16,6 +16,7 @@ public class MainView {
     private VBox sidebar;
     private StackPane contentArea;
     private Label statusLabel;
+    private String userRole;
 
     // Color constants for consistency
     private static final String SIDEBAR_COLOR = "#2c3e50";
@@ -24,8 +25,9 @@ public class MainView {
     private static final String BUTTON_TEXT = "white";
     private static final String HEADER_COLOR = "#2c3e50";
 
-    public MainView(Stage primaryStage) {
+    public MainView(Stage primaryStage, String userRole) {
         this.primaryStage = primaryStage;
+        this.userRole = userRole;
         createLayout();
     }
 
@@ -146,8 +148,33 @@ public class MainView {
     private void showView(String viewName) {
         contentArea.getChildren().clear();
 
-        // This is where your team members will add their views
-        // For now, show a placeholder
+        if (viewName.equals("Profile")) {
+            if ("Lecturer".equals(userRole)) {
+                loadFXML("/fxml/LecturerProfile.fxml");
+            } else {
+                loadFXML("/fxml/StudentProfile.fxml");
+            }
+            return;
+        }
+
+        if (viewName.equals("Handbook")) {
+            if ("Lecturer".equals(userRole)) {
+                loadFXML("/fxml/LecturerHandbook.fxml");
+            } else {
+                loadFXML("/fxml/StudentHandbook.fxml");
+            }
+            return;
+        }
+
+        if (viewName.equals("Notifications")) {
+            if ("Lecturer".equals(userRole)) {
+                loadFXML("/fxml/LecturerNotification.fxml");
+            } else {
+                loadFXML("/fxml/StudentNotification.fxml");
+            }
+            return;
+        }
+
         VBox placeholder = new VBox(15);
         placeholder.setAlignment(Pos.CENTER);
 
@@ -168,5 +195,19 @@ public class MainView {
 
     public Scene getScene() {
         return new Scene(mainLayout, 1200, 800);
+    }
+
+    private void loadFXML(String fxmlPath) {
+        try {
+            javafx.fxml.FXMLLoader loader =
+                    new javafx.fxml.FXMLLoader(getClass().getResource(fxmlPath));
+
+            javafx.scene.Parent root = loader.load();
+
+            contentArea.getChildren().setAll(root);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

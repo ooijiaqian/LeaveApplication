@@ -102,8 +102,7 @@ public class LoginView {
 
             System.out.println("Login: " + role + " | ID: " + id);
 
-            // Navigate to MainView
-            MainView mainView = new MainView(primaryStage);
+            MainView mainView = new MainView(primaryStage, role);
             primaryStage.setScene(mainView.getScene());
         });
 
