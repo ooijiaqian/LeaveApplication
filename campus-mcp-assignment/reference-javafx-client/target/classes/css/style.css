@@ -1,0 +1,247 @@
+/* ==========================
+   Main Background
+========================== */
+
+.page-root{
+    -fx-background-color: white;
+}
+
+.content-area{
+    -fx-background-color: white;
+}
+
+/* ==========================
+   Sidebar
+========================== */
+
+.sidebar{
+
+    -fx-background-color:#ECECEC;
+
+}
+
+.app-title{
+
+    -fx-font-size:24px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#000000;
+
+}
+
+/* ==========================
+   Sidebar Buttons
+========================== */
+
+.side-button{
+
+    -fx-background-color:transparent;
+
+    -fx-font-size:15px;
+
+    -fx-font-weight:600;
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-padding:12 15 12 15;
+
+    -fx-background-radius:12;
+
+    -fx-cursor:hand;
+
+}
+
+.side-button:hover{
+
+    -fx-background-color:#DCDCDC;
+
+}
+
+.side-button-active{
+
+    -fx-background-color:#CFCFCF;
+
+    -fx-font-size:15px;
+
+    -fx-font-weight:bold;
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-padding:12 15 12 15;
+
+    -fx-background-radius:12;
+
+}
+
+.logout-button{
+
+    -fx-background-color:transparent;
+
+    -fx-font-size:15px;
+
+    -fx-font-weight:bold;
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-padding:12 15 12 15;
+
+    -fx-background-radius:12;
+
+    -fx-cursor:hand;
+
+}
+
+.logout-button:hover{
+
+    -fx-background-color:#DCDCDC;
+
+}
+
+/* ==========================
+   Search Box
+========================== */
+
+.search-box{
+
+    -fx-background-color:#EEEEEE;
+
+    -fx-background-radius:20;
+
+    -fx-alignment:CENTER_LEFT;
+
+}
+
+.search-field{
+
+    -fx-background-color:transparent;
+
+    -fx-border-color:transparent;
+
+    -fx-font-size:14px;
+
+}
+
+.search-field:focused{
+
+    -fx-border-color:transparent;
+
+}
+
+.search-icon{
+
+    -fx-font-size:18px;
+
+}
+
+/* ==========================
+   Profile Name
+========================== */
+
+.profile-name{
+
+    -fx-font-size:20px;
+
+    -fx-font-weight:bold;
+
+}
+
+/* ==========================
+   Profile Card
+========================== */
+
+.profile-card{
+
+    -fx-background-color:#F6F6F6;
+
+    -fx-background-radius:18;
+
+    -fx-effect:dropshadow(gaussian,
+    rgba(0,0,0,0.10),
+    12,
+    0,
+    2,
+    3);
+
+}
+
+/* ==========================
+   Card Title
+========================== */
+
+.card-title{
+
+    -fx-font-size:18px;
+
+    -fx-font-weight:bold;
+
+}
+
+/* ==========================
+   Labels
+========================== */
+
+.detail-label{
+
+    -fx-font-size:14px;
+
+    -fx-font-weight:bold;
+
+}
+
+.detail-value{
+
+    -fx-font-size:14px;
+
+}
+
+.handbook-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+
+.handbook-card {
+    -fx-background-color: #E1E1E1;
+    -fx-background-radius: 16;
+}
+
+.handbook-section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+
+.handbook-content {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+    -fx-line-spacing: 2px;
+}
+
+.notification-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+
+.notification-card {
+    -fx-background-color: #E1E1E1;
+    -fx-background-radius: 16;
+    -fx-padding: 18 25 18 25;
+}
+
+.notification-heading {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+
+.notification-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+}
+
+.notification-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #777777;
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.campus.client.controller.StudentHandbookController"
+            prefWidth="980" prefHeight="650"
+            stylesheets="@../css/style.css"
+            styleClass="page-root">
+
+    <children>
+        <AnchorPane prefWidth="980" prefHeight="650" styleClass="content-area">
+
+            <HBox layoutX="280" layoutY="40" prefWidth="340" prefHeight="42" styleClass="search-box">
+                <padding>
+                    <Insets top="0" right="15" bottom="0" left="20"/>
+                </padding>
+
+                <TextField fx:id="searchField"
+                           promptText="Search"
+                           prefWidth="285"
+                           styleClass="search-field"/>
+
+                <Label text="⌕" styleClass="search-icon"/>
+            </HBox>
+
+            <Label text="Official Campus Policy Manual"
+                   layoutX="120"
+                   layoutY="115"
+                   styleClass="handbook-title"/>
+
+            <VBox layoutX="120"
+                  layoutY="160"
+                  prefWidth="760"
+                  prefHeight="390"
+                  styleClass="handbook-card">
+
+                <padding>
+                    <Insets top="28" right="35" bottom="28" left="35"/>
+                </padding>
+
+                <Label text="SECTION 4.1: LEAVE APPLICATION REGULATION"
+                       styleClass="handbook-section-title"/>
+
+                <Separator prefWidth="690"/>
+
+                <TextFlow fx:id="contentFlow"
+                          prefWidth="690"
+                          lineSpacing="6"
+                          styleClass="handbook-content"/>
+
+            </VBox>
+
+        </AnchorPane>
+    </children>
+</AnchorPane>
